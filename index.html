@@ -106,209 +106,121 @@
   }
 }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plusjakartasans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
-  <script>
-    (() => {
-      const root = document.documentElement;
-      let seen = false;
-      try {
-        const forceReplay = new URLSearchParams(location.search).get('loader') === '1';
-        if (forceReplay) sessionStorage.removeItem('awagSiteLoaderSeen');
-        seen = sessionStorage.getItem('awagSiteLoaderSeen') === '1';
-      } catch (_) {}
-      root.classList.add(seen ? 'site-loader-seen' : 'site-loader-active');
-      if (!seen) {
-        window.setTimeout(() => root.classList.remove('site-loader-active'), 10000);
-      }
-    })();
-  </script>
   <link rel="stylesheet" href="multipage.css">
+  <link rel="stylesheet" href="wash.css">
+  <noscript><style>
+    .comparison input, .comparison-hint, .nav-toggle { display: none; }
+    @media (max-width: 900px) {
+      .site-header { position: static; }
+      .site-header .header-inner { height: auto; flex-wrap: wrap; padding: 10px 0; }
+      body[data-page] .main-nav { display: flex; position: static; order: 3; width: 100%; flex-wrap: wrap; justify-content: space-between; visibility: visible; opacity: 1; transform: none; padding: 0; box-shadow: none; font-size: .8rem; }
+    }
+  </style></noscript>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body data-page="home">
-  <div class="site-loader" id="site-loader" role="status" aria-live="polite" aria-busy="true">
-    <video class="site-loader__media" id="site-loader-video" muted playsinline preload="auto" poster="assets/images/site-loader-poster.jpg" data-src="assets/video/site-loader-bg.mp4" aria-hidden="true"></video>
-    <div class="site-loader__shade" aria-hidden="true"></div>
-    <div class="site-loader__panel">
-      <img class="site-loader__logo" src="assets/images/logo.jpg" alt="">
-      <p class="site-loader__brand">Ascension Wash N' Geaux</p>
-      <p class="site-loader__title">Getting everything ready</p>
-      <div class="site-loader__progress" id="site-loader-progress" role="progressbar" aria-label="Website loading progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-        <span class="site-loader__progress-fill" id="site-loader-progress-fill"></span>
-      </div>
-      <div class="site-loader__progress-meta"><span>Loading site</span><strong id="site-loader-percent">0%</strong></div>
-    </div>
-    <div class="site-loader__wash" aria-hidden="true"></div>
-  </div>
   <a class="skip-link" href="#main-content">Skip to main content</a>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
-
-  <div class="topbar">
-    <div class="wrap topbar-inner">
-      <span>Licensed &amp; insured</span>
-      <span class="topbar-location">Locally owned in Gonzales, Louisiana</span>
-      <a href="tel:+12259541848">Call or text: (225) 954-1848</a>
-    </div>
-  </div>
 
   <header class="site-header" id="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="index.html" aria-label="Ascension Wash N' Geaux home">
-        <img class="brand-logo" src="assets/images/logo.jpg" alt="Ascension Wash N' Geaux logo">
-        <span class="brand-text"><span>Ascension</span>Wash N' Geaux</span>
+        <svg aria-hidden="true"><use href="wash.svg#mark"/></svg>
+        <span class="wash-name"><span>Ascension</span>Wash N' Geaux</span>
       </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
       <nav class="main-nav" id="main-nav" aria-label="Primary navigation">
         <a href="index.html" aria-current="page">Home</a>
         <a href="services.html">Services</a>
         <a href="gallery.html">Gallery</a>
         <a href="about.html">About</a>
         <a href="service-area.html">Service area</a>
-        <a class="nav-cta" href="contact.html">Free quote <span aria-hidden="true">→</span></a>
       </nav>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-contact">
+        <a class="call-link" href="tel:+12259541848" aria-label="Call (225) 954-1848"><svg aria-hidden="true"><use href="wash.svg#phone"/></svg><span>(225) 954-1848</span></a>
+        <a class="btn btn-primary" href="contact.html">Free quote <svg aria-hidden="true"><use href="wash.svg#arrow"/></svg></a>
+      </div>
     </div>
   </header>
 
   <main id="main-content">
-    <section class="hero" data-video-hero>
-      <div class="hero-orbit hero-orbit-one" aria-hidden="true"></div>
-      <div class="hero-orbit hero-orbit-two" aria-hidden="true"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow hero-eyebrow"><span></span> Gonzales &amp; Ascension Parish</p>
-          <h1>Geaux from grimy to <em>gleaming.</em></h1>
-          <p class="hero-sub">Soft washing and pressure washing for homes and businesses across Ascension Parish. Local owner, commercial equipment, clear estimates, and real results you can see.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="contact.html">Get a free quote <span aria-hidden="true">→</span></a>
-            <a class="btn btn-outline" href="tel:+12259541848">Call (225) 954-1848</a>
+    <section class="wash-intro">
+      <img class="wash-photo" src="assets/images/site-loader-poster.jpg" fetchpriority="high" alt="">
+      <div class="wrap">
+        <p class="local-tag"><svg aria-hidden="true"><use href="wash.svg#pin"/></svg>Gonzales, LA &amp; Ascension Parish</p>
+        <h1>From grimy<br>to <em>gleaming.<svg viewBox="0 0 402 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1 19Q135 -8 401 8C216 6 109 19 47 24L69 19 1 22Z"/></svg></em></h1>
+        <p class="wash-description">Professional pressure washing and soft washing for homes and businesses across Ascension Parish.</p>
+        <div class="wash-actions">
+          <a class="btn btn-primary" href="contact.html">Get a free quote <svg aria-hidden="true"><use href="wash.svg#arrow"/></svg></a>
+          <a class="btn btn-outline" href="#results"><svg aria-hidden="true"><use href="wash.svg#split"/></svg>Before &amp; after</a>
+        </div>
+        <ul class="wash-trust">
+          <li><svg aria-hidden="true"><use href="wash.svg#shield"/></svg>Licensed &amp; insured</li>
+          <li><svg aria-hidden="true"><use href="wash.svg#home"/></svg>Locally owned</li>
+          <li><svg aria-hidden="true"><use href="wash.svg#check"/></svg>Free estimates</li>
+        </ul>
+      </div>
+      <svg class="wash-wave" viewBox="0 0 1440 84" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#0885dc" d="M0 8Q252 94 790 48T1440 44V84H0Z"/>
+        <path fill="#4bd5ff" d="M0 31C550 106 989 -23 1440 27V84H0Z"/>
+        <path fill="#fff" d="M0 38C527 123 989 -10 1440 43V84H0Z"/>
+      </svg>
+    </section>
+
+    <nav class="wrap wash-services" aria-label="Explore services">
+      <a href="services.html#house-washing"><svg aria-hidden="true"><use href="wash.svg#house"/></svg>House washing</a>
+      <a href="services.html#roof-cleaning"><svg aria-hidden="true"><use href="wash.svg#roof"/></svg>Roof cleaning</a>
+      <a href="services.html#concrete"><svg aria-hidden="true"><use href="wash.svg#concrete"/></svg>Driveways &amp; walks</a>
+      <a href="services.html#fences-decks"><svg aria-hidden="true"><use href="wash.svg#fence"/></svg>Fences &amp; decks</a>
+      <a href="services.html#commercial"><svg aria-hidden="true"><use href="wash.svg#store"/></svg>Commercial</a>
+    </nav>
+
+    <section class="work-section" id="results">
+      <div class="wrap work-wrap">
+        <div class="work-copy">
+          <p class="eyebrow">Before &amp; after</p>
+          <h2>See the difference.</h2>
+          <p class="comparison-hint">Pick a job and slide the divider to compare the surface before and after cleaning.</p>
+          <div class="job-picker" role="group" aria-label="Choose a project" hidden>
+            <button type="button" data-job="siding" aria-pressed="true">Siding</button>
+            <button type="button" data-job="roof" aria-pressed="false">Roof</button>
+            <button type="button" data-job="sidewalk" aria-pressed="false">Sidewalk</button>
           </div>
-          <ul class="trust-list" aria-label="Business highlights">
-            <li><span>✓</span> Licensed &amp; insured</li>
-            <li><span>✓</span> Free estimates</li>
-            <li><span>✓</span> Real local work</li>
-          </ul>
+          <a class="more-link" href="gallery.html">View all projects <svg aria-hidden="true"><use href="wash.svg#arrow"/></svg></a>
         </div>
-
-        <div class="hero-visual">
-          <div class="ba-frame">
-            <div class="ba-slider" id="hero-slider" tabindex="0" role="slider" aria-label="Before and after comparison" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 percent before image">
-              <img class="ba-img ba-after" src="assets/images/hero-after.jpg" alt="Clean white siding after soft washing">
-              <div class="ba-clip">
-                <img class="ba-img ba-before" src="assets/images/hero-before.jpg" alt="Streaked siding before soft washing">
-              </div>
-              <span class="ba-tag ba-tag-before">Before</span>
-              <span class="ba-tag ba-tag-after">After</span>
-              <span class="ba-handle" style="left:50%" aria-hidden="true"></span>
-            </div>
-            <p class="ba-caption">
-              <span class="ba-caption-desktop">Move your cursor across the photo to reveal the before</span>
-              <span class="ba-caption-touch">Touch and drag to compare</span>
-            </p>
-          </div>
-          <div class="hero-proof" aria-hidden="true">
-            <strong>Ascension Parish work</strong>
-            <span>Photos from real local jobs.</span>
-          </div>
-        </div>
-      </div>
-      <div class="hero-swoop" aria-hidden="true"></div>
-    </section>
-
-    <section class="mp-section mp-section-dark" aria-label="Why choose Ascension Wash N' Geaux">
-      <div class="wrap">
-        <div class="mp-heading"><div><p class="eyebrow">What matters on every job</p><h2>Professional work comes down to the basics.</h2></div><p>Communicate, protect the surface, respect the property, and finish the work carefully.</p></div>
-        <div class="mini-proof-grid">
-          <div class="mini-proof"><strong>Licensed</strong><span>Business information presented clearly and consistently.</span></div>
-          <div class="mini-proof"><strong>Insured</strong><span>Professional coverage for the work being performed.</span></div>
-          <div class="mini-proof"><strong>Local</strong><span>Based in Gonzales and familiar with the surrounding service area.</span></div>
-          <div class="mini-proof"><strong>Real</strong><span>Site photography comes from actual Wash N' Geaux jobs.</span></div>
+        <div class="comparison" data-project="siding">
+          <div class="result-after"><img src="assets/images/hero-after.jpg" loading="lazy" alt="White siding after soft washing"></div>
+          <div class="result-before"><img src="assets/images/hero-before.jpg" loading="lazy" alt="Green buildup on white siding before washing"></div>
+          <span class="label-before">Before</span><span class="label-after">After</span>
+          <div class="divider" aria-hidden="true"><svg><use href="wash.svg#slide"/></svg></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Compare siding before and after washing">
         </div>
       </div>
     </section>
 
-    <section class="mp-section">
-      <div class="wrap">
-        <div class="mp-heading">
-          <div><p class="eyebrow">What we clean</p><h2>The right wash for the surface.</h2></div>
-          <p>Different materials need different pressure. We use soft washing where paint, shingles, and siding need care, and stronger pressure where concrete and hard surfaces can take it.</p>
-        </div>
-        <div class="featured-services">
-          <article class="featured-service reveal"><div><span class="service-number">01</span><h3>Soft washing</h3><p>Low-pressure cleaning for roofs, siding, porches, and painted surfaces.</p></div><a href="services.html#soft-washing">Explore soft washing →</a></article>
-          <article class="featured-service reveal"><div><span class="service-number">02</span><h3>House washing</h3><p>Exterior cleaning from foundation to roofline for vinyl, brick, and painted siding.</p></div><a href="services.html#house-washing">See house washing →</a></article>
-          <article class="featured-service reveal"><div><span class="service-number">03</span><h3>Concrete</h3><p>Driveways, sidewalks, brick, and pavers cleaned of buildup, grime, and tire marks.</p></div><a href="services.html#concrete">See concrete cleaning →</a></article>
-          <article class="featured-service reveal"><div><span class="service-number">04</span><h3>Commercial</h3><p>Storefront, walkway, and parking-area cleaning scheduled around business hours.</p></div><a href="services.html#commercial">View commercial services →</a></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="mp-section mp-section-soft">
-      <div class="wrap transformation-band reveal">
-        <div class="transformation-images">
-          <figure><img src="assets/images/sidewalk-before.jpg" loading="lazy" alt="Concrete sidewalk before pressure washing"><figcaption>Before</figcaption></figure>
-          <figure><img src="assets/images/sidewalk-after.jpg" loading="lazy" alt="Concrete sidewalk after pressure washing"><figcaption>After</figcaption></figure>
-        </div>
-        <div class="transformation-copy">
-          <p class="eyebrow">Real local transformation</p>
-          <h2>Built-up grime does not have to stay.</h2>
-          <p>See more roof, siding, porch, fence, and concrete work from jobs around Ascension Parish in the full project gallery.</p>
-          <a class="btn btn-primary" href="gallery.html">View the gallery <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="mp-section">
-      <div class="wrap">
-        <div class="mp-heading">
-          <div><p class="eyebrow">Recent work</p><h2>A few jobs from around the parish.</h2></div>
-          <p>Every image on this site comes from actual Wash N' Geaux work. No stock houses and no generic pressure-washing photos.</p>
-        </div>
-        <div class="home-gallery">
-          <a href="gallery.html"><img src="assets/images/ba-soffit-corner.jpg" loading="lazy" alt="Painted brick and soffit after soft washing"><span>Soft wash</span></a>
-          <a class="comparison-tile" href="gallery.html"><img src="assets/images/roof-metal-before-after-aerial-3.jpg" loading="lazy" alt="Metal roof before and after soft washing from an aerial view"><span>Roof soft wash</span></a>
-          <a href="gallery.html"><img src="assets/images/commercial-dons-storefront.jpg" loading="lazy" alt="Don's Seafood commercial storefront and entrance"><span>Commercial storefront</span></a>
-          <a href="gallery.html"><img src="assets/images/commercial-office-building-after.jpg" loading="lazy" alt="Clean commercial building exterior after washing"><span>Commercial exterior wash</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="mp-section mp-section-soft">
-      <div class="wrap content-split">
-        <div class="editorial-photo reveal"><img src="assets/images/truck-rig.jpg" loading="lazy" alt="Ascension Wash N' Geaux truck and pressure washing trailer"><span class="photo-label">Local owner · commercial equipment</span></div>
-        <div class="copy-block reveal">
-          <p class="eyebrow">The person you call shows up</p>
-          <h2>Local service without the handoff.</h2>
-          <p>Ascension Wash N' Geaux is locally owned in Gonzales. The person who answers your call brings the equipment, chooses the cleaning approach, and checks the work before the hoses roll up.</p>
-          <p>Learn more about the business, the equipment, and how a typical job works.</p>
-          <a class="btn btn-primary" href="about.html">About Wash N' Geaux <span aria-hidden="true">→</span></a>
-        </div>
-      </div>
-    </section>
-
-    <section class="mp-section">
-      <div class="wrap">
-        <div class="mp-heading">
-          <div><p class="eyebrow">Where we geaux</p><h2>Serving Ascension Parish and nearby communities.</h2></div>
-          <p>Gonzales, Prairieville, Baton Rouge, Denham Springs, and surrounding areas are all part of the regular service footprint.</p>
-        </div>
-        <div class="coverage-note">
-          <div><strong>Not sure if your address is in range?</strong><p>Send the address with your quote request. We will let you know whether the job is inside the normal service area.</p></div>
-          <a class="btn btn-primary" href="service-area.html">View service area <span aria-hidden="true">→</span></a>
-        </div>
+    <section class="wrap meet-local">
+      <img loading="lazy" src="assets/images/truck-rig.jpg" alt="Our wash trailer and surface cleaner set up in a driveway">
+      <div>
+        <p class="eyebrow">Based in Gonzales, Louisiana</p>
+        <h2>The owner answers the phone and shows up for the job.</h2>
+        <p>Tell us what needs cleaning. We’ll talk through the surface, the price and a time that works for you. We serve Gonzales, <a href="pressure-washing-prairieville.html">Prairieville</a>, <a href="pressure-washing-baton-rouge.html">Baton Rouge</a>, <a href="pressure-washing-denham-springs.html">Denham Springs</a> and nearby communities.</p>
+        <a class="more-link" href="service-area.html">Check your service area <svg aria-hidden="true"><use href="wash.svg#arrow"/></svg></a>
       </div>
     </section>
 
     <section class="page-cta">
       <div class="wrap page-cta-inner">
-        <div><h2>Ready to see what clean looks like?</h2><p>Send the property address and what needs washing. We will follow up with any questions and an estimate.</p></div>
-        <a class="btn btn-light" href="contact.html">Request a free estimate <span aria-hidden="true">→</span></a>
+        <div><h2>What needs a wash?</h2><p>Request a free estimate online or text us a photo of your property.</p></div>
+        <div class="wash-actions">
+          <a class="btn btn-primary" href="contact.html">Get a free quote <svg aria-hidden="true"><use href="wash.svg#arrow"/></svg></a>
+          <a class="btn btn-outline" href="sms:+12259541848">Text us</a>
+        </div>
       </div>
     </section>
   </main>
@@ -323,7 +235,6 @@
   </footer>
 
   <div class="mobile-action-bar" aria-label="Quick contact actions"><a href="tel:+12259541848">Call now</a><a href="contact.html">Free quote</a></div>
-  <script src="loader.js"></script>
   <script src="script.js"></script>
   <script type="module" src="motion.mjs"></script>
 </body>

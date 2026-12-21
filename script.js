@@ -1,198 +1,53 @@
 (() => {
-  const headerLogoStyles = document.createElement('style');
-  headerLogoStyles.dataset.headerLogo = 'full';
-  headerLogoStyles.textContent = `
-    html { scroll-padding-top: 150px; }
-    .header-inner { min-height: 138px; height: auto; }
-    .brand { min-width: 0; }
-    .brand-logo {
-      width: 128px;
-      height: 128px;
-      box-sizing: border-box;
-      object-fit: cover;
-      background: #ffffff;
-      border: 2px solid rgba(11,46,107,.12);
-      border-radius: 50%;
-      box-shadow: 0 12px 28px -18px rgba(11,46,107,.6);
-      flex: 0 0 auto;
-    }
-    .brand-text { display: none; }
+  const comparison = document.querySelector('.comparison');
+  if (!comparison) return;
+  const slider = comparison.querySelector('input');
+  const picker = document.querySelector('.job-picker');
+  const projects = {
+    siding: ['hero-before.jpg', 'hero-after.jpg', 'siding'],
+    roof: ['roof-shingle-before-after-main.jpg', 'roof-shingle-before-after-main.jpg', 'roof'],
+    sidewalk: ['sidewalk-before.jpg', 'sidewalk-after.jpg', 'sidewalk'],
+  };
 
-    @media (max-width: 1000px) {
-      .header-inner { min-height: 118px; }
-      .brand-logo { width: 108px; height: 108px; }
-    }
+  const update = () => {
+    comparison.style.setProperty('--split', slider.value + '%');
+    slider.setAttribute('aria-valuetext', slider.value + '% before, ' + (100 - slider.value) + '% after');
+  };
+  slider.addEventListener('input', update);
+  update();
 
-    @media (max-width: 760px) {
-      html { scroll-padding-top: 108px; }
-      .header-inner { min-height: 96px; height: 96px; }
-      .brand-logo { width: 86px; height: 86px; }
-      .main-nav { inset: 128px 0 auto; max-height: calc(100vh - 128px); }
-    }
-  `;
-  document.head.appendChild(headerLogoStyles);
+  picker.hidden = false;
+  picker.querySelectorAll('button').forEach(button => {
+    button.addEventListener('click', () => {
+      const job = button.dataset.job;
+      const [before, after, label] = projects[job];
+      picker.querySelector('[aria-pressed="true"]').setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-pressed', 'true');
+      comparison.dataset.project = job;
+      for (const [stage, file] of [['before', before], ['after', after]]) {
+        const photo = comparison.querySelector('.result-' + stage + ' img');
+        photo.src = 'assets/images/' + file;
+        photo.alt = label + ' ' + stage + ' washing';
+      }
+      slider.setAttribute('aria-label', 'Compare ' + label + ' before and after washing');
+      slider.value = 50;
+      update();
+    });
+  });
 })();
 
 (() => {
-  const slider = document.querySelector('#hero-slider');
-  if (!slider) return;
-
-  const clip = slider.querySelector('.ba-clip');
-  const handle = slider.querySelector('.ba-handle');
-  if (!clip || !handle) return;
-
-  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-  let targetValue = 50;
-  let renderedValue = 50;
-  let animationFrame = null;
-  let touchPointerId = null;
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let touchIntent = null;
-
-  const clamp = (value) => Math.max(0, Math.min(100, value));
-
-  const render = (value) => {
-    const safeValue = clamp(value);
-    clip.style.clipPath = `inset(0 ${100 - safeValue}% 0 0)`;
-    handle.style.left = `${safeValue}%`;
-    slider.setAttribute('aria-valuenow', String(Math.round(safeValue)));
-    slider.setAttribute('aria-valuetext', `${Math.round(safeValue)} percent before image revealed`);
-  };
-
-  const animateReveal = () => {
-    const distance = targetValue - renderedValue;
-    const easing = Math.min(0.28, 0.14 + Math.abs(distance) * 0.002);
-    renderedValue += distance * easing;
-
-    if (Math.abs(distance) < 0.04) {
-      renderedValue = targetValue;
-      animationFrame = null;
-      render(renderedValue);
-      return;
-    }
-
-    render(renderedValue);
-    animationFrame = window.requestAnimationFrame(animateReveal);
-  };
-
-  const setTarget = (value, immediate = false) => {
-    targetValue = clamp(value);
-
-    if (immediate || reducedMotion) {
-      if (animationFrame !== null) window.cancelAnimationFrame(animationFrame);
-      animationFrame = null;
-      renderedValue = targetValue;
-      render(renderedValue);
-      return;
-    }
-
-    if (animationFrame === null) animationFrame = window.requestAnimationFrame(animateReveal);
-  };
-
-  const valueFromPointer = (event) => {
-    const rect = slider.getBoundingClientRect();
-    if (!rect.width) return targetValue;
-    return ((event.clientX - rect.left) / rect.width) * 100;
-  };
-
-  const endTouch = (event) => {
-    if (event && touchPointerId !== null && event.pointerId !== touchPointerId) return;
-    if (touchPointerId !== null && slider.hasPointerCapture?.(touchPointerId)) {
-      slider.releasePointerCapture(touchPointerId);
-    }
-    touchPointerId = null;
-    touchIntent = null;
-    slider.classList.remove('is-revealing');
-  };
-
-  slider.addEventListener('pointerenter', (event) => {
-    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
-    slider.classList.add('is-revealing');
-    setTarget(valueFromPointer(event));
+  const form = document.querySelector('#quote-form');
+  if (!form) return;
+  const service = new URLSearchParams(location.search).get('service');
+  const select = form.elements.service;
+  const option = [...select.options].find(item => item.dataset.service === service);
+  if (option && !select.value) option.selected = true;
+  const photos = form.querySelector('#quote-photos');
+  photos.addEventListener('change', () => {
+    photos.setCustomValidity(photos.files.length > 5 ? 'Select up to five photos.' : '');
+    photos.reportValidity();
   });
-
-  slider.addEventListener('pointermove', (event) => {
-    if (event.pointerType === 'mouse' || event.pointerType === 'pen') {
-      slider.classList.add('is-revealing');
-      setTarget(valueFromPointer(event));
-      return;
-    }
-
-    if (event.pointerType !== 'touch' || event.pointerId !== touchPointerId) return;
-
-    if (touchIntent === null) {
-      const deltaX = Math.abs(event.clientX - touchStartX);
-      const deltaY = Math.abs(event.clientY - touchStartY);
-      if (Math.max(deltaX, deltaY) < 7) return;
-
-      if (deltaY > deltaX) {
-        endTouch(event);
-        return;
-      }
-
-      touchIntent = 'horizontal';
-      slider.classList.add('is-revealing');
-    }
-
-    if (touchIntent === 'horizontal') {
-      event.preventDefault();
-      setTarget(valueFromPointer(event), true);
-    }
-  });
-
-  slider.addEventListener('pointerleave', (event) => {
-    if (event.pointerType !== 'mouse' && event.pointerType !== 'pen') return;
-    slider.classList.remove('is-revealing');
-    setTarget(50);
-  });
-
-  slider.addEventListener('pointerdown', (event) => {
-    if (event.pointerType !== 'touch' || event.isPrimary === false) return;
-    touchPointerId = event.pointerId;
-    touchStartX = event.clientX;
-    touchStartY = event.clientY;
-    touchIntent = null;
-    slider.setPointerCapture?.(event.pointerId);
-  });
-
-  slider.addEventListener('pointerup', (event) => {
-    if (event.pointerType === 'touch' && touchIntent === 'horizontal') setTarget(valueFromPointer(event), true);
-    endTouch(event);
-  });
-  slider.addEventListener('pointercancel', endTouch);
-  slider.addEventListener('lostpointercapture', () => {
-    touchPointerId = null;
-    touchIntent = null;
-    slider.classList.remove('is-revealing');
-  });
-
-  slider.addEventListener('focus', () => slider.classList.add('is-revealing'));
-  slider.addEventListener('blur', () => {
-    slider.classList.remove('is-revealing');
-    setTarget(50);
-  });
-
-  slider.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowDown') {
-      event.preventDefault();
-      setTarget(targetValue - (event.shiftKey ? 10 : 3));
-    }
-    if (event.key === 'ArrowRight' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      setTarget(targetValue + (event.shiftKey ? 10 : 3));
-    }
-    if (event.key === 'Home') {
-      event.preventDefault();
-      setTarget(0);
-    }
-    if (event.key === 'End') {
-      event.preventDefault();
-      setTarget(100);
-    }
-  });
-
-  render(50);
 })();
 
 (() => {
@@ -218,13 +73,25 @@
       toggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       document.body.classList.toggle('nav-open', open);
     });
+    window.matchMedia('(min-width: 901px)').addEventListener('change', closeNav);
+    const closeOutside = (event) => {
+      if (!nav.contains(event.target) && !toggle.contains(event.target)) closeNav();
+    };
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('focusin', closeOutside);
     nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', closeNav));
     document.addEventListener('keydown', (event) => {
-      if (event.key === 'Escape') closeNav();
+      if (event.key === 'Escape' && nav.classList.contains('open')) {
+        closeNav();
+        toggle.focus();
+      }
     });
   }
 
-  const updateHeader = () => header?.classList.toggle('scrolled', window.scrollY > 20);
+  const updateHeader = () => {
+    header?.classList.toggle('scrolled', window.scrollY > 20);
+    document.body.classList.toggle('show-actions', window.scrollY > 410);
+  };
   updateHeader();
   window.addEventListener('scroll', updateHeader, { passive: true });
 })();
