@@ -20,15 +20,39 @@
 html { scroll-padding-top: 96px; }
 .site-header { background: white; }
 .header-inner { height: 86px; gap: 16px; }
-.brand { gap: 9px; }
-.brand svg { width: 62px; height: 58px; }
-.wash-name {
-  font: 400 1.52rem/1 var(--display);
-  color: var(--navy);
-  text-transform: uppercase;
-  transform: skewX(-8deg);
+/* Give the full square logo extra room without making the whole header taller. */
+.brand {
+  --logo-size: 118px;
+  --logo-rest: 76px;
+  position: relative;
+  align-self: flex-start;
+  width: var(--logo-size);
+  height: var(--logo-rest);
+  margin-top: 5px;
+  border-radius: 14px;
 }
-.wash-name span { display: block; margin-bottom: 4px; color: var(--gulf); font: 800 .73rem/1 var(--body); letter-spacing: .28em; }
+.company-logo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: contain;
+  background: white;
+  border: 4px solid white;
+  border-radius: 16px;
+  box-shadow: 0 5px 18px rgba(4,29,64,.16);
+  transform-origin: top left;
+}
+.site-header.scrolled .company-logo, .nav-open .company-logo {
+  width: var(--logo-rest);
+  height: var(--logo-rest);
+  box-shadow: none;
+}
+.footer-brand img { width: 82px; height: 82px; padding: 0; border: 0; border-radius: 10px; }
+@media (prefers-reduced-motion: no-preference) {
+  .company-logo { transition: width .2s ease, height .2s ease, box-shadow .2s ease; }
+}
 body[data-page] .main-nav { gap: clamp(16px, 2.1vw, 34px); font-size: .88rem; }
 .main-nav > a { color: var(--navy-deep); }
 .header-contact, .call-link, .wash-actions, .wash-trust, .wash-trust li, .local-tag, .more-link { display: flex; align-items: center; }
@@ -184,6 +208,7 @@ body[data-page] .main-nav { gap: clamp(16px, 2.1vw, 34px); font-size: .88rem; }
   .page-cta-inner { flex-direction: column; align-items: start; }
 }
 @media (max-width: 900px) {
+  .brand { --logo-size: 96px; --logo-rest: 64px; }
   .site-header .header-inner { height: 74px; gap: 10px; }
   .header-contact { margin-left: auto; }
   .nav-toggle { display: flex; order: 3; }
@@ -213,10 +238,9 @@ body[data-page] .main-nav { gap: clamp(16px, 2.1vw, 34px); font-size: .88rem; }
 }
 @media (max-width: 760px) {
   .wrap { width: calc(100% - 40px); }
-  .brand { gap: 5px; }
-  .brand svg { width: 44px; height: 43px; }
-  .wash-name { font-size: 1.16rem; }
-  .wash-name span { font-size: .57rem; }
+  .brand { --logo-size: 89px; --logo-rest: 58px; }
+  .company-logo { border-width: 3px; border-radius: 12px; }
+  .footer-brand img { width: 68px; height: 68px; }
   .header-contact .btn { padding: 10px 14px; min-height: 42px; font-size: .8rem; }
   .header-contact .btn svg { display: none; }
   .nav-toggle { margin-right: -8px; }
@@ -273,8 +297,8 @@ body[data-page] .main-nav { gap: clamp(16px, 2.1vw, 34px); font-size: .88rem; }
   .local-tag { font-size: .6rem; }
 }
 
-@media (max-width: 364px) {
-  .header-contact .btn { display: none; }
+@media (max-width: 340px) {
+  .brand { --logo-size: 80px; }
 }
 .comparison[data-project="siding"] img { transform: scale(1.14); }
 .gallery-start .gallery-filters { flex-wrap: wrap; overflow: visible; }
@@ -294,7 +318,7 @@ body[data-page] .main-nav { gap: clamp(16px, 2.1vw, 34px); font-size: .88rem; }
 
 /* Spacing for older mobile browsers without flex gap. */
 @supports not (inset: 0) {
-  .brand svg, .call-link svg, .local-tag svg, .wash-trust svg, .btn-outline svg:first-child, .contact-icon, .footer-brand img { margin-right: 7px; }
+  .call-link svg, .local-tag svg, .wash-trust svg, .btn-outline svg:first-child, .contact-icon, .footer-brand img { margin-right: 7px; }
   .btn-primary svg, .more-link svg { margin-left: 9px; }
   .header-contact .btn, .wash-actions .btn + .btn, .wash-trust li + li { margin-left: 12px; }
   .nav-toggle span + span { margin-top: 5px; }
