@@ -110,7 +110,7 @@
   <link rel="preload" href="assets/fonts/plusjakartasans.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="multipage.css">
-  <link rel="stylesheet" href="wash.css?v=2">
+  <link rel="stylesheet" href="wash.css?v=4">
   <noscript><style>
     .comparison input, .comparison-hint, .nav-toggle { display: none; }
     @media (max-width: 900px) {
@@ -151,6 +151,10 @@
   <main id="main-content">
     <section class="wash-intro">
       <img class="wash-photo" src="assets/images/site-loader-poster.jpg" fetchpriority="high" alt="">
+      <video class="wash-photo wash-film" muted playsinline loop preload="none" aria-hidden="true" data-src="assets/video/site-loader-bg.mp4"></video>
+      <button class="film-control" type="button" hidden aria-label="Play background motion">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play" d="M6 3v18l14-9z"/><path class="pause" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg>
+      </button>
       <div class="wrap">
         <p class="local-tag"><svg aria-hidden="true"><use href="wash.svg#pin"/></svg>Gonzales, LA &amp; Ascension Parish</p>
         <h1>From grimy<br>to <em>gleaming.<svg viewBox="0 0 402 24" preserveAspectRatio="none" aria-hidden="true"><path d="M1 19Q135 -8 401 8C216 6 109 19 47 24L69 19 1 22Z"/></svg></em></h1>
@@ -172,13 +176,36 @@
       </svg>
     </section>
 
-    <nav class="wrap wash-services" aria-label="Explore services">
-      <a href="services.html#house-washing"><svg aria-hidden="true"><use href="wash.svg#house"/></svg>House washing</a>
-      <a href="services.html#roof-cleaning"><svg aria-hidden="true"><use href="wash.svg#roof"/></svg>Roof cleaning</a>
-      <a href="services.html#concrete"><svg aria-hidden="true"><use href="wash.svg#concrete"/></svg>Driveways &amp; walks</a>
-      <a href="services.html#fences-decks"><svg aria-hidden="true"><use href="wash.svg#fence"/></svg>Fences &amp; decks</a>
-      <a href="services.html#commercial"><svg aria-hidden="true"><use href="wash.svg#store"/></svg>Commercial</a>
-    </nav>
+    <section class="wrap service-showcase">
+      <p class="eyebrow">Our services</p>
+      <h2>What needs cleaning?</h2>
+      <nav class="service-photos" aria-label="Explore services">
+        <a href="services.html#house-washing">
+          <img src="assets/images/truck-rig.jpg" alt="" loading="lazy">
+          <span>House washing</span><svg aria-hidden="true"><use href="wash.svg#arrow"/></svg>
+        </a>
+        <a href="services.html#roof-cleaning">
+          <img src="assets/images/roof-shingle-before-after-brick.jpg" alt="" loading="lazy">
+          <span>Roof cleaning</span><svg aria-hidden="true"><use href="wash.svg#arrow"/></svg>
+        </a>
+        <a href="services.html#concrete">
+          <img src="assets/images/sidewalk-after.jpg" alt="" loading="lazy">
+          <span>Driveways &amp; walks</span><svg aria-hidden="true"><use href="wash.svg#arrow"/></svg>
+        </a>
+        <a href="services.html#fences-decks">
+          <img src="assets/images/porch-ba1.jpg" alt="" loading="lazy">
+          <span>Fences &amp; decks</span><svg aria-hidden="true"><use href="wash.svg#arrow"/></svg>
+        </a>
+        <a href="services.html#soft-washing">
+          <img src="assets/images/hero-after.jpg" alt="" loading="lazy">
+          <span>Soft washing</span><svg aria-hidden="true"><use href="wash.svg#arrow"/></svg>
+        </a>
+        <a href="services.html#commercial">
+          <img src="assets/images/commercial-dons-storefront.jpg" alt="" loading="lazy">
+          <span>Commercial</span><svg aria-hidden="true"><use href="wash.svg#arrow"/></svg>
+        </a>
+      </nav>
+    </section>
 
     <section class="work-section" id="results">
       <div class="wrap work-wrap">
@@ -234,7 +261,7 @@
   </footer>
 
   <div class="mobile-action-bar" aria-label="Quick contact actions"><a href="tel:+12259541848">Call now</a><a href="contact.html">Free quote</a></div>
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
   <script type="module" src="motion.mjs"></script>
 </body>
 </html>

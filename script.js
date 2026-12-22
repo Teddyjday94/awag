@@ -1,4 +1,59 @@
 (() => {
+  const film = document.querySelector('.wash-film');
+  if (!film) return;
+  const button = document.querySelector('.film-control');
+  const intro = film.closest('.wash-intro');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let enabled = !reduced.matches && !navigator.connection?.saveData;
+  let visible = true;
+
+  function sync() {
+    const running = enabled && !film.paused;
+    intro.classList.toggle('running', running);
+    button.setAttribute('aria-label', running ? 'Pause background motion' : 'Play background motion');
+  }
+
+  function playback() {
+    if (!enabled || !visible || document.hidden) {
+      film.pause();
+      sync();
+      return;
+    }
+    if (!film.src) film.src = film.canPlayType('video/webm; codecs="vp9"')
+      ? 'assets/video/wash.webm?v=1' : film.dataset.src;
+    film.muted = true;
+    film.play().catch(sync);
+  }
+
+  film.addEventListener('playing', () => {
+    film.classList.add('ready');
+    sync();
+  });
+  film.addEventListener('pause', sync);
+  film.addEventListener('error', () => {
+    film.classList.remove('ready');
+    intro.classList.remove('running');
+    button.hidden = true;
+  });
+  button.hidden = false;
+  button.addEventListener('click', () => {
+    enabled = film.paused;
+    playback();
+  });
+  reduced.addEventListener('change', () => {
+    enabled = !reduced.matches && !navigator.connection?.saveData;
+    playback();
+  });
+  document.addEventListener('visibilitychange', playback);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      playback();
+    }).observe(intro);
+  } else playback();
+})();
+
+(() => {
   const comparison = document.querySelector('.comparison');
   if (!comparison) return;
   const slider = comparison.querySelector('input');
@@ -43,6 +98,37 @@
   const select = form.elements.service;
   const option = [...select.options].find(item => item.dataset.service === service);
   if (option && !select.value) option.selected = true;
+  // Keep one service field for both existing delivery paths.
+  const group = document.createElement('fieldset');
+  group.className = 'service-picker';
+  group.innerHTML = '<legend>What needs cleaning? *</legend><p>Choose all that apply.</p><div></div><output aria-live="polite"></output>';
+  const field = document.createElement('input');
+  field.type = 'hidden';
+  field.name = 'service';
+  group.append(field);
+  const choices = [...select.options].filter(item => item.value).map(item => {
+    const label = document.createElement('label');
+    const box = document.createElement('input');
+    box.type = 'checkbox';
+    box.value = item.value;
+    if (item.dataset.service) box.dataset.service = item.dataset.service;
+    box.checked = item.selected;
+    label.append(box, item.textContent);
+    group.querySelector('div').append(label);
+    return box;
+  });
+  function updateServices() {
+    const selected = choices.filter(box => box.checked);
+    field.value = selected.map(box => box.value).join(', ');
+    choices[0].setCustomValidity(selected.length ? '' : 'Select at least one service or choose the advice option.');
+    group.querySelector('output').textContent = selected.length
+      ? selected.length + (selected.length === 1 ? ' service selected' : ' services selected') : '';
+  }
+  group.addEventListener('change', updateServices);
+  form.addEventListener('reset', () => setTimeout(updateServices, 0));
+  select.closest('label').replaceWith(group);
+  updateServices();
+
   const photos = form.querySelector('#quote-photos');
   photos.addEventListener('change', () => {
     photos.setCustomValidity(photos.files.length > 5 ? 'Select up to five photos.' : '');
